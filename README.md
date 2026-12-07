@@ -54,3 +54,17 @@ classDiagram
 python main.py
 pytest
 ```
+
+## CI
+
+Конвеєр GitHub Actions (`.github/workflows/ci.yml`) запускається на кожен `push` і `pull request` у `main` і має дві стадії:
+
+1. **test** — встановлює pytest і запускає `pytest`.
+2. **build** — виконується лише після успішної `test` (`needs: test`): збирає образ з `Dockerfile` і один раз запускає його (`docker run`).
+
+Локально:
+```
+docker build -t blood-donation .
+docker run --rm blood-donation
+```
+`.dockerignore` виключає з образу тести, `.git`, `.github`, `*.md` та інші файли розробки.
